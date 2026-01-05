@@ -22,7 +22,7 @@ Let α be a multiple of the unit roundoff, e.g. 10−6, and aj be the jth column
 ### 4. The Spike algorithm
 Implement the Spike algorithm in Chapter 5.2.1 to solve Ax = b, where A is a banded matrix, on a cluster of multicore nodes. 
 
-### 5. Sparse matrix solver
+### 5. Sparse Matrix Solver
 #### Data Source: http://yifanhu.net/GALLERY/GRAPHS/search.html
 Designed a parallel C++ solver with libraries MPI, MKL and LAPACK based on Kaczmarz scheme to solve a sparse linear system Ax = f of order 1 million
 
