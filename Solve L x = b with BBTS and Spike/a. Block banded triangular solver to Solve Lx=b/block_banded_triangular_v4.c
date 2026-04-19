@@ -7,7 +7,7 @@
 #include "mmio.h"
 #include "matcomput.h"
 
-const int WID = 128;
+const int WID = 10;
 
 int main(int argc, char *argv[])
 {
