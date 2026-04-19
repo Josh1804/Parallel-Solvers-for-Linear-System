@@ -7,10 +7,10 @@
 #include "mmio.h"
 #include "matcomput.h"
 
-float **readBandedMatrix(FILE *f, MM_typecode *matcode, int *row, int *col, int *nz, int wid)
+double **readBandedMatrix(FILE *f, MM_typecode *matcode, int *row, int *col, int *nz, int wid)
 {
 	int i, j, ret_code, m, n;
-	float **val, value;
+	double **val, value;
 	if (mm_read_banner(f, matcode) != 0)
 	{
 		printf("Could not process Matrix Market banner.\n");
@@ -18,12 +18,12 @@ float **readBandedMatrix(FILE *f, MM_typecode *matcode, int *row, int *col, int 
 	}
 	if ((ret_code = mm_read_mtx_crd_size(f, row, col, nz)) != 0)
 		exit(1);
-	val = (float **)malloc(wid * sizeof(float *));
+	val = (double **)malloc(wid * sizeof(double *));
 	for (i = 0; i < wid; i++)
-		val[i] = (float *)malloc(*col * sizeof(float));
+		val[i] = (double *)malloc(*col * sizeof(double));
 	for (i = 0; i < *nz; i++)
 	{
-		fscanf(f, "%d %d  %f\n", &m, &n, &value);
+		fscanf(f, "%d %d  %lf\n", &m, &n, &value);
 		if (m == n)
 			continue;
 		val[m - n - 1][n - 1] = value;
@@ -33,10 +33,10 @@ float **readBandedMatrix(FILE *f, MM_typecode *matcode, int *row, int *col, int 
 	return val;
 }
 
-float **readMatrix(FILE *f, MM_typecode *matcode, int *row, int *col)
+double **readMatrix(FILE *f, MM_typecode *matcode, int *row, int *col)
 {
 	int i, j, ret_code;
-	float **val;
+	double **val;
 	if (mm_read_banner(f, matcode) != 0)
 	{
 		printf("Could not process Matrix Market banner.\n");
@@ -44,21 +44,21 @@ float **readMatrix(FILE *f, MM_typecode *matcode, int *row, int *col)
 	}
 	if ((ret_code = mm_read_mtx_array_size(f, row, col)) != 0)
 		exit(1);
-	val = (float **)malloc(*row * sizeof(float *));
+	val = (double **)malloc(*row * sizeof(double *));
 	for (i = 0; i < *row; i++)
-		val[i] = (float *)malloc(*col * sizeof(float));
+		val[i] = (double *)malloc(*col * sizeof(double));
 	for (j = 0; j < *col; j++)
 		for (i = 0; i < *row; i++)
-			fscanf(f, "%f", &val[i][j]);
+			fscanf(f, "%lf", &val[i][j]);
 	if (f != stdin)
 		fclose(f);
 	return val;
 }
 
-float *readVector(FILE *f, MM_typecode *matcode, int *row)
+double *readVector(FILE *f, MM_typecode *matcode, int *row)
 {
 	int i, col, ret_code;
-	float *val;
+	double *val;
 	if (mm_read_banner(f, matcode) != 0)
 	{
 		printf("Could not process Matrix Market banner.\n");
@@ -66,23 +66,23 @@ float *readVector(FILE *f, MM_typecode *matcode, int *row)
 	}
 	if ((ret_code = mm_read_mtx_array_size(f, row, &col)) != 0)
 		exit(1);
-	val = (float *)malloc(*row * sizeof(float));
+	val = (double *)malloc(*row * sizeof(double));
 
 	for (i = 0; i < *row; i++)
-		fscanf(f, "%f", &val[i]);
+		fscanf(f, "%lf", &val[i]);
 	if (f != stdin)
 		fclose(f);
 	return val;
 }
 
-void fileWrite(FILE *f, int *row, float *C, MM_typecode *matcode)
+void fileWrite(FILE *f, int *row, double *C, MM_typecode *matcode)
 {
 	int i, j;
 	mm_write_banner(f, *matcode);
-	fprintf(f, "%vector x\n");
+	fprintf(f, "%%vector x\n");
 	mm_write_mtx_array_size(f, *row, 1);
 	for (i = 0; i < *row; i++)
-		fprintf(f, "%f\n", C[i]);
+		fprintf(f, "%.16e\n", C[i]);
 	fclose(f);
 }
 
@@ -98,14 +98,14 @@ void threadReport(int *row, int tid, int i)
 	}
 }
 
-float **matTrans(float **A, int dim)
+double **matTrans(double **A, int dim)
 {
 	int i, j;
-	float **val;
-	val = (float **)malloc(dim * sizeof(float *));
+	double **val;
+	val = (double **)malloc(dim * sizeof(double *));
 	for (i = 0; i < dim; i++)
 	{
-		val[i] = (float *)malloc(dim * sizeof(float));
+		val[i] = (double *)malloc(dim * sizeof(double));
 		for (j = 0; j < dim; j++)
 			val[i][j] = A[j][i];
 	}
@@ -114,17 +114,17 @@ float **matTrans(float **A, int dim)
 
 // CSweep: Column-sweep method for unit lower triangular system
 // tag means whether implement through parallel
-float *cSweep(float **L, float *f, int *row, int chunk, bool tag)
+double *cSweep(double **L, double *f, int *row, int chunk, bool tag)
 {
 	int i, j, n, tid, nthreads;
-	float *val;
-	val = (float *)malloc(*row * sizeof(double));
+	double *val;
+	val = (double *)malloc(*row * sizeof(double));
 	for (i = 0; i < *row; i++)
 	{
 		val[i] = f[i];
 		if (tag)
 		{
-#pragma omp parallel shared(L, f, i, nthreads) private(j, tid)
+#pragma omp parallel shared(L, f, i) private(j, tid)
 			{
 #pragma omp for schedule(static, chunk)
 				for (j = i + 1; j < *row; j++)
@@ -141,14 +141,14 @@ float *cSweep(float **L, float *f, int *row, int chunk, bool tag)
 }
 
 // Given the size and location to generate the submatrix.
-float **matSplit(float **L, int i0, int j0, int m, int n, char tag)
+double **matSplit(double **L, int i0, int j0, int m, int n, char tag)
 {
 	int i, j;
-	float **val;
-	val = (float **)calloc(m, sizeof(float *));
+	double **val;
+	val = (double **)calloc(m, sizeof(double *));
 	for (i = 0; i < m; i++)
 	{
-		val[i] = (float *)calloc(n, sizeof(float));
+		val[i] = (double *)calloc(n, sizeof(double));
 		if (tag == true)
 		{
 			for (j = 0; j < n; j++)
@@ -168,17 +168,17 @@ float **matSplit(float **L, int i0, int j0, int m, int n, char tag)
 }
 
 // Given the size and location to generate the subvector.
-float *vecSplit(float *f, int i0, int m)
+double *vecSplit(double *f, int i0, int m)
 {
 	int i;
-	float *val;
-	val = (float *)calloc(m, sizeof(float));
+	double *val;
+	val = (double *)calloc(m, sizeof(double));
 	for (i = 0; i < m; i++)
 		val[i] = f[i + i0];
 	return val;
 }
 
-void matMerge(float ***L, int v, int wid, float **M)
+void matMerge(double ***L, int v, int wid, double **M)
 {
 	int i, j, k;
 	int num = exp2(v) - 1;
@@ -188,7 +188,7 @@ void matMerge(float ***L, int v, int wid, float **M)
 				M[i + k * wid][j] = L[k][i][j];
 }
 
-void vecMerge(float **f, int v, int wid, float *val)
+void vecMerge(double **f, int v, int wid, double *val)
 {
 	int i, k;
 	int num = exp2(v);
@@ -197,12 +197,12 @@ void vecMerge(float **f, int v, int wid, float *val)
 			val[i + k * wid] = f[k][i];
 }
 
-void vecCombine(float **L, float *f, int dim, int x, int wid, int r, int chunk)
+void vecCombine(double **L, double *f, int dim, int x, int wid, int r, int chunk)
 {
 	int i, j;
-	float *v;
+	double *v;
 	int m0 = 2 * r * x * wid;
-	v = (float *)calloc(dim, sizeof(double));
+	v = (double *)calloc(dim, sizeof(double));
 #pragma omp parallel shared(L, f, v, m0, x, wid) private(i, j)
 	{
 #pragma omp for schedule(static, chunk)
@@ -216,7 +216,7 @@ void vecCombine(float **L, float *f, int dim, int x, int wid, int r, int chunk)
 	free(v);
 }
 
-void matCombine(float **L, float **C, int dim, int x, int wid, int r, int chunk)
+void matCombine(double **L, double **C, int dim, int x, int wid, int r, int chunk)
 {
 	int i, j, k;
 	int m0 = 2 * (r - 1) * x * wid;
@@ -234,24 +234,24 @@ void matCombine(float **L, float **C, int dim, int x, int wid, int r, int chunk)
 	}
 }
 
-float *BBTS(float **L, float *f, int dim, int wid, int chunk, int core, int tid)
+double *BBTS(double **L, double *f, int dim, int wid, int chunk, int core, int tid)
 {
 	int i, j, k, v, x, num;
-	float **fpar, *val, **G[2];
+	double **fpar, *val, **G[2];
 	// Dim0|1: ori|inverse, dim2: order; Dim3/4: Col/Row
-	float ***Gs[2], ***Rs[2], ***Ls[2];
+	double ***Gs[2], ***Rs[2], ***Ls[2];
 	num = dim / wid;
 	v = log2(num);
-	fpar = (float **)calloc(num, sizeof(float *));
-	val = (float *)calloc(dim, sizeof(float));
+	fpar = (double **)calloc(num, sizeof(double *));
+	val = (double *)calloc(dim, sizeof(double));
 	for (i = 0; i < 2; i++)
 	{
-		Ls[i] = (float ***)calloc(num, sizeof(float **));
-		Gs[i] = (float ***)calloc(num, sizeof(float **));
-		Rs[i] = (float ***)calloc(num, sizeof(float **));
-		G[i] = (float **)calloc(dim - wid, sizeof(float *));
+		Ls[i] = (double ***)calloc(num, sizeof(double **));
+		Gs[i] = (double ***)calloc(num, sizeof(double **));
+		Rs[i] = (double ***)calloc(num, sizeof(double **));
+		G[i] = (double **)calloc(dim - wid, sizeof(double *));
 		for (j = 0; j < dim - wid; j++)
-			G[i][j] = (float *)calloc(wid, sizeof(float));
+			G[i][j] = (double *)calloc(wid, sizeof(double));
 	}
 	for (i = 0; i < num; i++)
 	{
@@ -263,7 +263,7 @@ float *BBTS(float **L, float *f, int dim, int wid, int chunk, int core, int tid)
 			Rs[1][i] = matTrans(Rs[0][i], wid);
 			for (j = 0; j < wid; j++)
 			{
-				Gs[1][i] = (float **)calloc(wid, sizeof(double));
+				Gs[1][i] = (double **)calloc(wid, sizeof(double *));
 			}
 		}
 	}

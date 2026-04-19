@@ -13,8 +13,7 @@ int main(int argc, char *argv[])
 {
     int ret_code, chunk, nthreads, tid;
     int i, j, row[1], col[1], len[1];
-    float **A, *b, *x;
-    double *MM;
+    double **A, *b, *x;
     FILE *f1, *f2, *f3;
     MM_typecode matcode;
     chunk = 16;

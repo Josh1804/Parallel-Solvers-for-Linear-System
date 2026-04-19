@@ -22,6 +22,7 @@ import random
 import numpy as np
 from scipy.sparse import lil_matrix, coo_matrix
 
+PRECISION = 1
 
 def generate_banded_lower_triangular_matrix(n, bandwidth, seed=42):
     """
@@ -54,7 +55,7 @@ def generate_banded_lower_triangular_matrix(n, bandwidth, seed=42):
         start_col = max(0, i - bandwidth)
         for j in range(start_col, i):
             if random.random() < 0.7:  # 70% sparsity
-                matrix[i, j] = random.uniform(-5, 5)
+                matrix[i, j] = round(random.uniform(-1, 1), PRECISION)
     
     # Convert to COO format
     return matrix.tocoo()
@@ -146,7 +147,7 @@ def generate_system(n, bandwidth):
     L_coo = generate_banded_lower_triangular_matrix(n, bandwidth)
     
     # Generate solution vector
-    x = np.random.uniform(1, 10, n)
+    x = np.round(np.random.uniform(1, 10, n), PRECISION)
     
     # Compute b = L*x
     L_csr = L_coo.tocsr()
