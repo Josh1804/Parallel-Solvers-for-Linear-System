@@ -7,7 +7,7 @@
 #include "mmio.h"
 #include "matcomput.h"
 
-const int WID = 10;
+const int WID = 8;
 
 int main(int argc, char *argv[])
 {
@@ -17,6 +17,8 @@ int main(int argc, char *argv[])
     FILE *f1, *f2, *f3;
     MM_typecode matcode;
     chunk = 16;
+    nthreads = 1;
+    tid = 0;
 
     /* Input File Judgement */
     if (argc < 4) {

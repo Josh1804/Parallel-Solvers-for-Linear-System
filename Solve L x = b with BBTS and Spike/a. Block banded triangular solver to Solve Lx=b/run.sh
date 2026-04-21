@@ -1,5 +1,5 @@
 
-export  OMP_NUM_THREADS=$16
+export  OMP_NUM_THREADS=$1
 # source ../../mc.defs
 echo "Current running core number is: " $OMP_NUM_THREADS
 

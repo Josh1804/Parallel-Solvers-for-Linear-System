@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""
-Generate a banded lower triangular linear system and write it in Matrix Market format.
+"""Generate a banded unit lower triangular linear system with small condition number.
 This script creates:
-    1. A sparse banded lower triangular matrix (L) in Matrix Market format
+    1. A sparse banded unit lower triangular matrix (L) in Matrix Market format
     2. A right-hand side vector (b) in Matrix Market format
     3. The solution vector (x) for reference
+
+The matrix is well-conditioned by using small sub-diagonal elements to ensure
+a small condition number, making the system numerically stable.
 
 Usage:
     python3 generate_banded_system.py [options]
     
 Options:
-    --size N           Matrix size (default: 1000)
-    --bandwidth BW     Bandwidth of the banded matrix (default: 10)
+    --size N           Matrix size (default: 128)
+    --bandwidth BW     Bandwidth of the banded matrix (default: 2)
+    --coeff-scale S    Scale for sub-diagonal coefficients (default: 0.5)
     --matrix FILE      Output matrix filename (default: matrix.mtx)
     --vector FILE      Output vector filename (default: vector.mtx)
     --solution FILE    Output solution filename (default: solution.mtx)
@@ -22,11 +25,11 @@ import random
 import numpy as np
 from scipy.sparse import lil_matrix, coo_matrix
 
-PRECISION = 1
+PRECISION = 16
 
-def generate_banded_lower_triangular_matrix(n, bandwidth, seed=42):
+def generate_banded_lower_triangular_matrix(n, bandwidth, coeff_scale=0.5, seed=42):
     """
-    Generate a banded lower triangular matrix.
+    Generate a unit banded lower triangular matrix with small condition number.
     
     Parameters:
     -----------
@@ -34,6 +37,9 @@ def generate_banded_lower_triangular_matrix(n, bandwidth, seed=42):
         Matrix size (n x n)
     bandwidth : int
         Bandwidth (number of diagonals to include below the main diagonal)
+    coeff_scale : float
+        Scale factor for sub-diagonal coefficients (default: 0.5)
+        Smaller values ensure better conditioning
     seed : int
         Random seed for reproducibility
     
@@ -48,14 +54,21 @@ def generate_banded_lower_triangular_matrix(n, bandwidth, seed=42):
     matrix = lil_matrix((n, n), dtype=np.float64)
     
     for i in range(n):
-        # Diagonal element (always included)
-        matrix[i, i] = 1
+        # Diagonal element (always included) - unit triangular
+        matrix[i, i] = 1.0
         
         # Lower triangular elements within bandwidth
+        # Use small values to ensure well-conditioning
         start_col = max(0, i - bandwidth)
         for j in range(start_col, i):
             if random.random() < 0.7:  # 70% sparsity
-                matrix[i, j] = round(random.uniform(-1, 1), PRECISION)
+                # Scale coefficients to keep condition number small
+                matrix[i, j] = round(random.uniform(-coeff_scale, coeff_scale), PRECISION)
+
+    # Check condition number
+    cond = np.linalg.cond(matrix.toarray())
+    print(f"\nMatrix properties:")
+    print(f"  Condition number: {cond:.6e}")
     
     # Convert to COO format
     return matrix.tocoo()
@@ -123,9 +136,9 @@ def write_matrix_market_vector(filename, vector):
     print(f"  Size: {len(vector)}")
 
 
-def generate_system(n, bandwidth):
+def generate_system(n, bandwidth, coeff_scale=0.5):
     """
-    Generate a complete banded lower triangular system Lx = b.
+    Generate a complete banded unit lower triangular system Lx = b.
     
     Parameters:
     -----------
@@ -133,21 +146,25 @@ def generate_system(n, bandwidth):
         System size
     bandwidth : int
         Bandwidth of the matrix
+    coeff_scale : float
+        Scale factor for sub-diagonal coefficients
     
     Returns:
     --------
     tuple : (L_matrix, x_vector, b_vector)
-        L: sparse lower triangular banded matrix
+        L: sparse unit lower triangular banded matrix
         x: solution vector
         b: right-hand side vector (b = L*x)
     """
-    print(f"\nGenerating {n}x{n} banded lower triangular system with bandwidth {bandwidth}...")
+    print(f"\nGenerating {n}x{n} banded unit lower triangular system")
+    print(f"  Bandwidth: {bandwidth}")
+    print(f"  Coefficient scale: {coeff_scale}")
     
     # Generate matrix
-    L_coo = generate_banded_lower_triangular_matrix(n, bandwidth)
+    L_coo = generate_banded_lower_triangular_matrix(n, bandwidth, coeff_scale)
     
     # Generate solution vector
-    x = np.round(np.random.uniform(1, 10, n), PRECISION)
+    x = np.round(np.random.uniform(-10, 10, n), PRECISION)
     
     # Compute b = L*x
     L_csr = L_coo.tocsr()
@@ -162,12 +179,15 @@ def generate_system(n, bandwidth):
 
 def main():
     parser = argparse.ArgumentParser(
-        description='Generate a banded lower triangular linear system in Matrix Market format'
+        description='Generate a banded unit lower triangular system with small condition number'
     )
-    parser.add_argument('--size', type=int, default=100, 
-                        help='Matrix size (default: 1000)')
-    parser.add_argument('--bandwidth', type=int, default=10,
-                        help='Bandwidth of the banded matrix (default: 10)')
+    parser.add_argument('--size', type=int, default=128, 
+                        help='Matrix size (default: 128)')
+    parser.add_argument('--bandwidth', type=int, default=2,
+                        help='Bandwidth of the banded matrix (default: 2)')
+    parser.add_argument('--coeff-scale', type=float, default=0.5,
+                        help='Scale factor for sub-diagonal coefficients (default: 0.5). '
+                             'Smaller values ensure better conditioning.')
     parser.add_argument('--matrix', type=str, default='matrix.mtx',
                         help='Output matrix filename (default: matrix.mtx)')
     parser.add_argument('--vector', type=str, default='vector.mtx',
@@ -178,7 +198,7 @@ def main():
     args = parser.parse_args()
     
     # Generate system
-    L, x, b = generate_system(args.size, args.bandwidth)
+    L, x, b = generate_system(args.size, args.bandwidth, args.coeff_scale)
     
     # Write to files
     print(f"\nWriting output files...")
