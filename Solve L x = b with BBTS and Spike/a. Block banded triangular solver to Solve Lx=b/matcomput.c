@@ -251,17 +251,17 @@ void vecCombine(double **L, double *f, int dim, int x, int wid, int r, int chunk
 	double *v;
 	int m0 = 2 * r * x * wid;
 	v = (double *)calloc(dim, sizeof(double));
-// #pragma omp parallel shared(L, f, v, m0, x, wid) private(i, j)
-	// {
-// #pragma omp for schedule(static, chunk)
+#pragma omp parallel shared(L, f, v, m0, x, wid) private(i, j)
+	{
+#pragma omp for schedule(static, chunk)
 		for (i = 0; i < wid * x; i++)
 			for (j = 0; j < wid; j++)
 				v[i + m0 + wid * x] += L[i + (2 * r) * wid * x][j] * f[j + (2 * r) * wid * x];
-// #pragma omp for schedule(static, chunk)
+#pragma omp for schedule(static, chunk)
 // should only check second half ... no need to loop through all of it
 		for (i = x*wid; i < 2 * x * wid; i++)
 			f[i + m0] -= v[i + m0];
-	// }
+	}
 	free(v);
 }
 
@@ -269,18 +269,18 @@ void matCombine(double **L, double **C, int dim, int x, int wid, int r, int chun
 {
 	int i, j, k;
 	int m0 = 2 * (r - 1) * x * wid;
-// #pragma omp parallel shared(L, C, m0, r, x, wid) private(i, j, k)
-	// {
-// #pragma omp for schedule(static, chunk)
+#pragma omp parallel shared(L, C, m0, r, x, wid) private(i, j, k)
+	{
+#pragma omp for schedule(static, chunk)
 		for (i = 0; i < wid * x; i++)
 			for (j = 0; j < wid; j++)
 				C[i + m0][j] = L[i + (2 * r - 1) * wid * x][j];
-// #pragma omp for schedule(static, chunk)
+#pragma omp for schedule(static, chunk)
 		for (i = 0; i < wid * x; i++)
 			for (k = 0; k < wid; k++)
 				for (j = 0; j < wid; j++)
 					C[i + m0 + wid * x][j] -= L[i + (2 * r) * wid * x][k] * L[k + (2 * r - 1) * wid * x][j];
-	// }
+	}
 }
 
 double *BBTS(double **L, double *f, int dim, int wid, int chunk, int core, int tid)
@@ -317,11 +317,11 @@ double *BBTS(double **L, double *f, int dim, int wid, int chunk, int core, int t
 		}
 	}
 	// Step 1
-	fpar[0] = cSweep(Ls[0][0], fpar[0], &wid, chunk, false);
+	fpar[0] = cSweep(Ls[0][0], fpar[0], &wid, chunk, true);
 // Step 2-4
-// #pragma omp parallel shared(fpar, Ls, Rs, Gs, core, chunk) private(tid, i, j, k)
-// 	{
-// #pragma omp for schedule(static, chunk)
+#pragma omp parallel shared(fpar, Ls, Rs, Gs, core, chunk) private(tid, i, j, k)
+	{
+#pragma omp for schedule(static, chunk)
 		for (i = 1; i < num; i++)
 		{
 			fpar[i] = cSweep(Ls[0][i], fpar[i], &wid, chunk, false);
@@ -329,7 +329,7 @@ double *BBTS(double **L, double *f, int dim, int wid, int chunk, int core, int t
 				Gs[1][i - 1][j] = cSweep(Ls[0][i], Rs[1][i - 1][j], &wid, chunk, false);
 			Gs[0][i - 1] = matTrans(Gs[1][i - 1], wid);
 		}
-	// }
+	}
 	// Step 5-10
 	matMerge(Gs[0], v, wid, G[0]);
 	vecMerge(fpar, v, wid, val);

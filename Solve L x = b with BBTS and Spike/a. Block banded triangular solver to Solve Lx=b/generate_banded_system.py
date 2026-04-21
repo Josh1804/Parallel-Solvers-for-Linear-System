@@ -27,7 +27,7 @@ from scipy.sparse import lil_matrix, coo_matrix
 
 PRECISION = 16
 
-def generate_banded_lower_triangular_matrix(n, bandwidth, coeff_scale=0.5, seed=42):
+def generate_banded_lower_triangular_matrix(n, bandwidth, coeff_scale=0.5, seed=43):
     """
     Generate a unit banded lower triangular matrix with small condition number.
     
