@@ -181,11 +181,11 @@ def main():
     parser = argparse.ArgumentParser(
         description='Generate a banded unit lower triangular system with small condition number'
     )
-    parser.add_argument('--size', type=int, default=128, 
+    parser.add_argument('--size', type=int, default=8192, 
                         help='Matrix size (default: 128)')
-    parser.add_argument('--bandwidth', type=int, default=2,
+    parser.add_argument('--bandwidth', type=int, default=64,
                         help='Bandwidth of the banded matrix (default: 2)')
-    parser.add_argument('--coeff-scale', type=float, default=0.5,
+    parser.add_argument('--coeff-scale', type=float, default=0.1,
                         help='Scale factor for sub-diagonal coefficients (default: 0.5). '
                              'Smaller values ensure better conditioning.')
     parser.add_argument('--matrix', type=str, default='matrix.mtx',
