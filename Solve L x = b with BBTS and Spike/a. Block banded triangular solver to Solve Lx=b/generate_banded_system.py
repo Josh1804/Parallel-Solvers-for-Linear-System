@@ -27,7 +27,7 @@ from scipy.sparse import lil_matrix, coo_matrix
 
 PRECISION = 16
 
-def generate_banded_lower_triangular_matrix(n, bandwidth, coeff_scale=0.5, seed=43):
+def generate_banded_lower_triangular_matrix(n, bandwidth, coeff_scale=0.5, sparsity=0.7, seed=43):
     """
     Generate a unit banded lower triangular matrix with small condition number.
     
@@ -61,7 +61,7 @@ def generate_banded_lower_triangular_matrix(n, bandwidth, coeff_scale=0.5, seed=
         # Use small values to ensure well-conditioning
         start_col = max(0, i - bandwidth)
         for j in range(start_col, i):
-            if random.random() < 0.7:  # 70% sparsity
+            if random.random() < sparsity:  # 70% sparsity
                 # Scale coefficients to keep condition number small
                 matrix[i, j] = round(random.uniform(-coeff_scale, coeff_scale), PRECISION)
 
@@ -136,7 +136,7 @@ def write_matrix_market_vector(filename, vector):
     print(f"  Size: {len(vector)}")
 
 
-def generate_system(n, bandwidth, coeff_scale=0.5):
+def generate_system(n, bandwidth, coeff_scale=0.5, sparsity=0.7):
     """
     Generate a complete banded unit lower triangular system Lx = b.
     
@@ -159,9 +159,10 @@ def generate_system(n, bandwidth, coeff_scale=0.5):
     print(f"\nGenerating {n}x{n} banded unit lower triangular system")
     print(f"  Bandwidth: {bandwidth}")
     print(f"  Coefficient scale: {coeff_scale}")
+    print(f"  Band Sparsity: {sparsity}")
     
     # Generate matrix
-    L_coo = generate_banded_lower_triangular_matrix(n, bandwidth, coeff_scale)
+    L_coo = generate_banded_lower_triangular_matrix(n, bandwidth, coeff_scale, sparsity)
     
     # Generate solution vector
     x = np.round(np.random.uniform(-10, 10, n), PRECISION)
@@ -182,12 +183,14 @@ def main():
         description='Generate a banded unit lower triangular system with small condition number'
     )
     parser.add_argument('--size', type=int, default=8192, 
-                        help='Matrix size (default: 128)')
+                        help='Matrix size (default: 8192)')
     parser.add_argument('--bandwidth', type=int, default=64,
-                        help='Bandwidth of the banded matrix (default: 2)')
+                        help='Bandwidth of the banded matrix (default: 64)')
     parser.add_argument('--coeff-scale', type=float, default=0.1,
-                        help='Scale factor for sub-diagonal coefficients (default: 0.5). '
+                        help='Scale factor for sub-diagonal coefficients (default: 0.1). '
                              'Smaller values ensure better conditioning.')
+    parser.add_argument('--sparsity', type=float, default=0.7,
+                        help='Sparsity of the banded section of the matrix (default: 0.7)')
     parser.add_argument('--matrix', type=str, default='matrix.mtx',
                         help='Output matrix filename (default: matrix.mtx)')
     parser.add_argument('--vector', type=str, default='vector.mtx',
@@ -198,7 +201,7 @@ def main():
     args = parser.parse_args()
     
     # Generate system
-    L, x, b = generate_system(args.size, args.bandwidth, args.coeff_scale)
+    L, x, b = generate_system(args.size, args.bandwidth, args.coeff_scale, args.sparsity)
     
     # Write to files
     print(f"\nWriting output files...")

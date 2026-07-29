@@ -7,11 +7,11 @@
 #include "mmio.h"
 #include "NonParmatcomput.h"
 
-const int WID = 64;
+// const int WID = 64;
 
 int main(int argc, char *argv[])
 {
-    int ret_code, chunk, nthreads, tid;
+    int ret_code, chunk, nthreads, tid, WID;
     int i, j, row[1], col[1], len[1];
     double **A, *b, *x;
     FILE *f1, *f2, *f3;
@@ -32,17 +32,18 @@ int main(int argc, char *argv[])
             exit(1);
         if ((f3 = fopen(argv[3], "w")) == NULL)
             exit(1);
+        WID = atoi(argv[4]);
     }
     /* Read Input File */
-    printf("Reading...\n");
+    // printf("Reading...\n");
     A = readBandedMatrix(f1, &matcode, row, col, len, WID);
     b = readVector(f2, &matcode, row);
-    printf("Runing...\n");
+    // printf("Runing...\n");
     // Algorithm 3.3: Block Banded Triangular solver
     double  tic = omp_get_wtime();
     x = BBTS(A, b, *row, WID, chunk, nthreads, tid);
     double  toc = omp_get_wtime();
-    printf("Time = %.3f seconds\n", toc - tic);
+    printf("Time = %.16f seconds\n", toc - tic);
     fileWrite(f3, row, x, &matcode);
     return 0;
 }

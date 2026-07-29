@@ -7,11 +7,11 @@
 #include "mmio.h"
 #include "ParLaymatcomput.h"
 
-const int WID = 64;
+// const int WID = 128;
 
 int main(int argc, char *argv[])
 {
-    int ret_code, chunk, nthreads, tid;
+    int ret_code, chunk, nthreads, tid, WID;
     int i, j, row[1], col[1], len[1];
     double **A, *b, *x;
     FILE *f1, *f2, *f3;
@@ -23,7 +23,7 @@ int main(int argc, char *argv[])
     // printf("Number of Threads: %d\n", nthreads);
 
     /* Input File Judgement */
-    if (argc < 4) {
+    if (argc < 5) {
         fprintf(stderr, "Usage: %s missing input data!\n", argv[0]);
         exit(1);
     }
@@ -34,6 +34,7 @@ int main(int argc, char *argv[])
             exit(1);
         if ((f3 = fopen(argv[3], "w")) == NULL)
             exit(1);
+        WID = atoi(argv[4]);
     }
     /* Read Input File */
     // printf("Reading...\n");

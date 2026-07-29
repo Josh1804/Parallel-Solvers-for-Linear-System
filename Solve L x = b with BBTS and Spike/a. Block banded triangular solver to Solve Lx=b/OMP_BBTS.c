@@ -7,23 +7,23 @@
 #include "mmio.h"
 #include "OMPmatcomput.h"
 
-const int WID = 8;
+// const int WID = 8;
 
 int main(int argc, char *argv[])
 {
-    int ret_code, chunk, nthreads, tid;
+    int ret_code, chunk, nthreads, tid, WID;
     int i, j, row[1], col[1], len[1];
     double **A, *b, *x;
     FILE *f1, *f2, *f3;
     MM_typecode matcode;
-    chunk = 16;
-    nthreads = 8;
-    tid = 0;
-    omp_set_num_threads(nthreads);
-    printf("Number of Threads: %d\n", nthreads);
+    // chunk = 32;
+    // nthreads = 4;
+    // tid = 0;
+    // omp_set_num_threads(nthreads);
+    // printf("Number of Threads: %d\n", nthreads);
 
     /* Input File Judgement */
-    if (argc < 4) {
+    if (argc < 6) {
         fprintf(stderr, "Usage: %s missing input data!\n", argv[0]);
         exit(1);
     }
@@ -34,6 +34,10 @@ int main(int argc, char *argv[])
             exit(1);
         if ((f3 = fopen(argv[3], "w")) == NULL)
             exit(1);
+        WID = atoi(argv[4]);
+        chunk = atoi(argv[5]);
+        nthreads = atoi(argv[6]);
+        omp_set_num_threads(nthreads);
     }
     /* Read Input File */
     // printf("Reading...\n");

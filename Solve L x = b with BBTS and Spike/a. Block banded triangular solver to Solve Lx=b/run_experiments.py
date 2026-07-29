@@ -1,5 +1,17 @@
 #!/usr/bin/env python3
 """
+Hi Joshua,
+
+Nice job on your presentation!
+
+BBTS (banded unit triangular structure with linear recurrence) is a well-scoped topic, and your mathematical explanation was one of the strongest in the class. Reimplementing this in ParlayLib and MPI after working through the textbook math is the right progression. You've got the Python script generating systems, and you're right that condition number matters. Focus next on the scheduler changes and the ParlayLib rewrite, and write a bit more about why you are seeing the trends you observed, such as about how the scheduling choices interact with the recurrence structure.
+
+Cheers,
+
+Quanquan
+"""
+
+"""
 Run multiple experiments with BBTS algorithm for various matrix sizes.
 Generates banded systems, compiles C++ solver, and collects performance metrics.
 """
@@ -23,17 +35,34 @@ class ExperimentConfig:
     """Configuration for running experiments"""
     
     # Matrix generation parameters
-    MATRIX_SIZES = [128, 1024, 4096, 8192]  # Different matrix sizes to test
+    MATRIX_SIZES = [256, 1024, 4096, 8192, 16384]  # Different matrix sizes to test
     BANDWIDTH = 64                                     # Bandwidth of the banded matrix
     COEFF_SCALE = 0.1                                  # Scale for coefficients
-    SPARSITY = 0.7                                     # Sparsity level
+    SPARSITY = 0.8                                     # Sparsity level
     
     # Experiment parameters
-    NUM_RUNS = 15                                       # Number of runs per matrix size
-    ALGORITHMS = ['ParLayBBTS']                        # Algorithms to test: 'ParLayBBTS', 'OMP_BBTS', 'NPBBTS'
+    NUM_RUNS = 25                                       # Number of runs per matrix size
+    # Algorithm configurations: list of tuples (base_algorithm, threads, chunk_size)
+    # base_algorithm can be: 'OMP_BBTS', 'OMP_Dynamic', 'ParLay', 'Non-Parallel'
+    ALGORITHM_CONFIGS = [
+        # ('OMP_BBTS', 4, 4),
+        ('OMP_BBTS', 4, 8),
+        # ('OMP_BBTS', 8, 4),
+        ('OMP_BBTS', 8, 8),
+        # ('OMP_BBTS', 12, 4),
+        # ('OMP_BBTS', 12, 8),
+        # ('OMP_Dynamic', 4, 4),
+        ('OMP_Dynamic', 4, 8),
+        # ('OMP_Dynamic', 8, 4),
+        ('OMP_Dynamic', 8, 8),
+        # ('OMP_Dynamic', 12, 4),
+        # ('OMP_Dynamic', 12, 8),
+        ('Non-Parallel', None, None), 
+        ('ParLay', None, 8),
+    ]
     
     # Output settings
-    OUTPUT_DIR = 'experiment_results'                  # Directory to store results
+    OUTPUT_DIR = 'new_experiment_results'                  # Directory to store results
     VERBOSE = True                                     # Print detailed output
 
 
@@ -93,39 +122,41 @@ def compute_residual(L, b, x_computed):
     return residual / norm_b if norm_b > 0 else residual
 
 
-def compile_solver(algorithm):
+def compile_solver(base_algorithm):
     """
     Compile the C++ BBTS solver
     
     Parameters:
     -----------
-    algorithm : str
-        Algorithm to compile: 'ParLayBBTS', 'OMP_BBTS', or 'NPBBTS'
+    base_algorithm : str
+        Base algorithm to compile: 'ParLay', 'OMP_BBTS', 'Non-Parallel', or 'OMP_Dynamic'
     
     Returns:
     --------
     bool : True if compilation successful, False otherwise
     str : Path to the compiled executable
     """
-    print_section(f"Compiling {algorithm}")
+    print_section(f"Compiling {base_algorithm}")
     
     compile_commands = {
-        'ParLayBBTS': 'g++ -fopenmp -g -w ParLayBBTS.cpp mmio.c ParLaymatcomput.cpp -o ./ParLayBBTS',
+        'ParLay': 'g++ -fopenmp -g -w ParLayBBTS.cpp mmio.c ParLaymatcomput.cpp -o ./ParLayBBTS',
         'OMP_BBTS': 'g++ -fopenmp -g -w OMP_BBTS.c mmio.c OMPmatcomput.c -o ./OMP_BBTS',
-        'NPBBTS': 'gcc -g -w NonParBBTS.c mmio.c NonParmatcomput.c -o ./NPBBTS'
+        'Non-Parallel': 'g++ -fopenmp -g -w NonParBBTS.c mmio.c NonParmatcomput.c -o ./NPBBTS', 
+        'OMP_Dynamic': 'g++ -fopenmp -g -w OMP_BBTS_Dynamic.c mmio.c OMPmatcomput_Dynamic.c -o ./OMP_BBTS_Dyn'
     }
     
     executable_names = {
-        'ParLayBBTS': './ParLayBBTS',
+        'ParLay': './ParLayBBTS',
         'OMP_BBTS': './OMP_BBTS',
-        'NPBBTS': './NPBBTS'
+        'Non-Parallel': './NPBBTS',
+        'OMP_Dynamic': './OMP_BBTS_Dyn'
     }
     
-    if algorithm not in compile_commands:
-        print(f"ERROR: Unknown algorithm {algorithm}")
+    if base_algorithm not in compile_commands:
+        print(f"ERROR: Unknown algorithm {base_algorithm}")
         return False, None
     
-    cmd = compile_commands[algorithm]
+    cmd = compile_commands[base_algorithm]
     print(f"Command: {cmd}")
     
     try:
@@ -136,7 +167,7 @@ def compile_solver(algorithm):
             return False, None
         
         print(f"✓ Compilation successful")
-        return True, executable_names[algorithm]
+        return True, executable_names[base_algorithm]
     
     except subprocess.TimeoutExpired:
         print(f"ERROR: Compilation timed out")
@@ -161,6 +192,16 @@ def generate_matrix(matrix_size, bandwidth, coeff_scale, sparsity):
     sparsity : float
         Sparsity level
     """
+    matrix_file = f'matrix-{matrix_size}x{matrix_size}-{bandwidth}-{sparsity}.mtx'
+    vector_file = f'vector-{matrix_size}x1-{bandwidth}-{sparsity}.mtx'
+    solution_file = f'solution-{matrix_size}x1-{bandwidth}-{sparsity}.mtx'
+    
+    # Check if all required files already exist
+    if os.path.isfile(matrix_file) and os.path.isfile(vector_file) and os.path.isfile(solution_file):
+        print_section(f"Generating {matrix_size}x{matrix_size} matrix system")
+        print(f"Matrix files already exist, skipping generation")
+        return True
+    
     print_section(f"Generating {matrix_size}x{matrix_size} matrix system")
     
     cmd = (
@@ -168,15 +209,15 @@ def generate_matrix(matrix_size, bandwidth, coeff_scale, sparsity):
         f"--size {matrix_size} "
         f"--bandwidth {bandwidth} "
         f"--coeff-scale {coeff_scale} "
-        f"--matrix matrix.mtx "
-        f"--vector vector.mtx "
-        f"--solution solution.mtx"
+        f"--sparsity {sparsity} "
+        f"--matrix {matrix_file} "
+        f"--vector {vector_file} "
+        f"--solution {solution_file}"
     )
     
-    print(f"Command: {cmd}")
-    
     try:
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=300)
+        print(f"Command: {cmd}")
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=1200)
         if result.returncode != 0:
             print(f"ERROR: Matrix generation failed!")
             print(f"STDERR: {result.stderr}")
@@ -194,7 +235,6 @@ def generate_matrix(matrix_size, bandwidth, coeff_scale, sparsity):
     except Exception as e:
         print(f"ERROR: {e}")
         return False
-
 
 def extract_timing_from_output(stdout):
     """
@@ -232,7 +272,7 @@ def extract_timing_from_output(stdout):
     return None
 
 
-def run_solver(executable, matrix_file, vector_file, output_file, run_num):
+def run_solver(executable, matrix_file, vector_file, output_file, run_num, threads=None, chunk_size=None):
     """
     Run the BBTS solver and extract execution time from program output
     
@@ -248,6 +288,10 @@ def run_solver(executable, matrix_file, vector_file, output_file, run_num):
         Output solution file
     run_num : int
         Run number (for display)
+    threads : int, optional
+        Number of threads (for OMP algorithms)
+    chunk_size : int, optional
+        Chunk size (for OMP algorithms)
     
     Returns:
     --------
@@ -261,7 +305,19 @@ def run_solver(executable, matrix_file, vector_file, output_file, run_num):
         'time_source': None
     }
     
-    cmd = f"{executable} {matrix_file} {vector_file} {output_file}"
+    # Build command based on executable type
+    if executable in ['./OMP_BBTS', './OMP_BBTS_Dyn']:
+        if threads is None or chunk_size is None:
+            result['error'] = "threads and chunk_size required for OMP executables"
+            return result
+        cmd = f"{executable} {matrix_file} {vector_file} {output_file} {ExperimentConfig.BANDWIDTH} {chunk_size} {threads}"
+    elif executable == './ParLayBBTS': 
+        if chunk_size is None:
+            result['error'] = "chunk_size required for ParLay executable"
+            return result
+        cmd = f"{executable} {matrix_file} {vector_file} {output_file} {ExperimentConfig.BANDWIDTH} {chunk_size}"
+    else:
+        cmd = f"{executable} {matrix_file} {vector_file} {output_file} {ExperimentConfig.BANDWIDTH}"
     
     try:
         start_time = time.time()
@@ -380,23 +436,24 @@ def run_experiments():
             'matrix_sizes': ExperimentConfig.MATRIX_SIZES,
             'bandwidth': ExperimentConfig.BANDWIDTH,
             'coeff_scale': ExperimentConfig.COEFF_SCALE,
-            'sparsity': ExperimentConfig.SPARSITY,
             'num_runs': ExperimentConfig.NUM_RUNS,
-            'algorithms': ExperimentConfig.ALGORITHMS,
+            'algorithm_configs': ExperimentConfig.ALGORITHM_CONFIGS,
             'timestamp': datetime.now().isoformat()
         },
         'experiments': {}
     }
     
-    # Compile all solvers first
+    # Compile all unique base algorithms first
     print_header("COMPILATION PHASE")
     compiled_executables = {}
-    for algorithm in ExperimentConfig.ALGORITHMS:
-        success, executable = compile_solver(algorithm)
+    unique_base_algorithms = set(algo[0] for algo in ExperimentConfig.ALGORITHM_CONFIGS)
+    
+    for base_algorithm in unique_base_algorithms:
+        success, executable = compile_solver(base_algorithm)
         if success:
-            compiled_executables[algorithm] = executable
+            compiled_executables[base_algorithm] = executable
         else:
-            print(f"ERROR: Failed to compile {algorithm}")
+            print(f"ERROR: Failed to compile {base_algorithm}")
             return
     
     if not compiled_executables:
@@ -427,13 +484,26 @@ def run_experiments():
             print(f"ERROR: Failed to generate matrix for size {matrix_size}")
             continue
         
-        # Run each algorithm
-        for algorithm in compiled_executables:
-            print_section(f"Algorithm: {algorithm}")
+        # Run each algorithm configuration
+        for base_algorithm, threads, chunk_size in ExperimentConfig.ALGORITHM_CONFIGS:
+            # Generate algorithm display name
+            if base_algorithm == 'OMP_BBTS':
+                algo_name = f"OMP Static {threads}T {chunk_size}C"
+            elif base_algorithm == 'OMP_Dynamic':
+                algo_name = f"OMP Dynamic {threads}T {chunk_size}C"
+            elif base_algorithm == 'ParLay':
+                algo_name = f"ParLay {chunk_size}C"
+            else:
+                algo_name = base_algorithm
             
-            executable = compiled_executables[algorithm]
+            print_section(f"Algorithm: {algo_name}")
+            
+            executable = compiled_executables[base_algorithm]
             algo_results = {
-                'algorithm': algorithm,
+                'algorithm': algo_name,
+                'base_algorithm': base_algorithm,
+                'threads': threads if base_algorithm in ['OMP_BBTS', 'OMP_Dynamic'] else None,
+                'chunk_size': chunk_size if base_algorithm in ['OMP_BBTS', 'OMP_Dynamic', 'ParLay'] else None,
                 'runs': [],
                 'statistics': {}
             }
@@ -446,10 +516,12 @@ def run_experiments():
                 # Run solver
                 solver_result = run_solver(
                     executable,
-                    'matrix.mtx',
-                    'vector.mtx',
-                    'x.mtx',
-                    run_num
+                    f"matrix-{matrix_size}x{matrix_size}-{ExperimentConfig.BANDWIDTH}-{ExperimentConfig.SPARSITY}.mtx",
+                    f"vector-{matrix_size}x1-{ExperimentConfig.BANDWIDTH}-{ExperimentConfig.SPARSITY}.mtx",
+                    f"x-{matrix_size}x1-{ExperimentConfig.BANDWIDTH}-{ExperimentConfig.SPARSITY}.mtx",
+                    run_num,
+                    threads=threads if base_algorithm in ['OMP_BBTS', 'OMP_Dynamic'] else None,
+                    chunk_size=chunk_size if base_algorithm in ['OMP_BBTS', 'OMP_Dynamic', 'ParLay'] else None
                 )
                 
                 # Verify solution
@@ -486,14 +558,14 @@ def run_experiments():
                     'successful_runs': len(timings)
                 }
                 
-                print(f"\n  Statistics for {algorithm}:")
+                print(f"\n  Statistics for {algo_name}:")
                 print(f"    Min:    {algo_results['statistics']['min_time']:.6f}s")
                 print(f"    Max:    {algo_results['statistics']['max_time']:.6f}s")
                 print(f"    Avg:    {algo_results['statistics']['avg_time']:.6f}s")
                 print(f"    Median: {algo_results['statistics']['median_time']:.6f}s")
                 print(f"    Stdev:  {algo_results['statistics']['std_time']:.6f}s")
             
-            all_results['experiments'][size_key]['algorithms'][algorithm] = algo_results
+            all_results['experiments'][size_key]['algorithms'][algo_name] = algo_results
     
     # Save results to JSON
     print_header("SAVING RESULTS")
@@ -510,9 +582,9 @@ def run_experiments():
     # Print summary
     print_header("SUMMARY")
     print(f"Total matrix sizes tested: {len(ExperimentConfig.MATRIX_SIZES)}")
-    print(f"Total algorithms tested: {len(ExperimentConfig.ALGORITHMS)}")
-    print(f"Runs per size: {ExperimentConfig.NUM_RUNS}")
-    print(f"Total experiment runs: {len(ExperimentConfig.MATRIX_SIZES) * len(ExperimentConfig.ALGORITHMS) * ExperimentConfig.NUM_RUNS}")
+    print(f"Total algorithm configurations tested: {len(ExperimentConfig.ALGORITHM_CONFIGS)}")
+    print(f"Runs per configuration: {ExperimentConfig.NUM_RUNS}")
+    print(f"Total experiment runs: {len(ExperimentConfig.MATRIX_SIZES) * len(ExperimentConfig.ALGORITHM_CONFIGS) * ExperimentConfig.NUM_RUNS}")
     print(f"\nCompleted: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
 

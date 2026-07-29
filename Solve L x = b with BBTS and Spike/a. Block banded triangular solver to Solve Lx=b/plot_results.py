@@ -300,7 +300,7 @@ def find_results_files(directory=None, pattern=None):
         directory = 'experiment_results'
     
     if pattern is None:
-        pattern = 'results_*.json'
+        pattern = '*.json'
     
     search_path = os.path.join(directory, pattern)
     files = sorted(glob.glob(search_path))
@@ -314,10 +314,10 @@ def main():
     )
     parser.add_argument('-f', '--files', nargs='+',
                         help='Specific JSON files to plot')
-    parser.add_argument('-d', '--directory', default='experiment_results',
-                        help='Directory containing results files (default: experiment_results)')
-    parser.add_argument('--pattern', default='results_*.json',
-                        help='Glob pattern for results files (default: results_*.json)')
+    parser.add_argument('-d', '--directory', default='new_experiment_results',
+                        help='Directory containing results files (default: new_experiment_results)')
+    parser.add_argument('--pattern', default='*.json',
+                        help='Glob pattern for results files (default: *.json)')
     parser.add_argument('--median', action='store_true',
                         help='Use median time instead of average')
     parser.add_argument('--no-error-bars', action='store_true',

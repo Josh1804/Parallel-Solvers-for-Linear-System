@@ -1,0 +1,1172 @@
+{
+  "config": {
+    "matrix_sizes": [
+      256,
+      1024,
+      4096,
+      8192
+    ],
+    "bandwidth": 128,
+    "coeff_scale": 0.1,
+    "sparsity": 0.7,
+    "num_runs": 15,
+    "algorithms": [
+      "ParLayBBTS"
+    ],
+    "timestamp": "2026-05-04T14:28:35.537638"
+  },
+  "experiments": {
+    "size_256": {
+      "matrix_size": 256,
+      "algorithms": {
+        "ParLayBBTS": {
+          "algorithm": "ParLayBBTS",
+          "runs": [
+            {
+              "run": 1,
+              "solver": {
+                "run": 1,
+                "time_seconds": 0.0194635540028685,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0194635540028685 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            },
+            {
+              "run": 2,
+              "solver": {
+                "run": 2,
+                "time_seconds": 0.0207626929986873,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0207626929986873 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            },
+            {
+              "run": 3,
+              "solver": {
+                "run": 3,
+                "time_seconds": 0.0297779739994439,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0297779739994439 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            },
+            {
+              "run": 4,
+              "solver": {
+                "run": 4,
+                "time_seconds": 0.0299739370020689,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0299739370020689 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            },
+            {
+              "run": 5,
+              "solver": {
+                "run": 5,
+                "time_seconds": 0.027109663002193,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0271096630021930 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            },
+            {
+              "run": 6,
+              "solver": {
+                "run": 6,
+                "time_seconds": 0.0200113730024896,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0200113730024896 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            },
+            {
+              "run": 7,
+              "solver": {
+                "run": 7,
+                "time_seconds": 0.0207689410017338,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0207689410017338 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            },
+            {
+              "run": 8,
+              "solver": {
+                "run": 8,
+                "time_seconds": 0.0160219959943788,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0160219959943788 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            },
+            {
+              "run": 9,
+              "solver": {
+                "run": 9,
+                "time_seconds": 0.0177211990012438,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0177211990012438 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            },
+            {
+              "run": 10,
+              "solver": {
+                "run": 10,
+                "time_seconds": 0.0337736939982278,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0337736939982278 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            },
+            {
+              "run": 11,
+              "solver": {
+                "run": 11,
+                "time_seconds": 0.0216186770048807,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0216186770048807 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            },
+            {
+              "run": 12,
+              "solver": {
+                "run": 12,
+                "time_seconds": 0.0179677630003425,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0179677630003425 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            },
+            {
+              "run": 13,
+              "solver": {
+                "run": 13,
+                "time_seconds": 0.0137015780055663,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0137015780055663 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            },
+            {
+              "run": 14,
+              "solver": {
+                "run": 14,
+                "time_seconds": 0.0195982389996061,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0195982389996061 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            },
+            {
+              "run": 15,
+              "solver": {
+                "run": 15,
+                "time_seconds": 0.0143146230038838,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0143146230038838 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 3.4670386529937576e-16,
+                "error": null,
+                "solution_norm": 95.13500736973661,
+                "solution_error": 4.110204882348446e-14
+              }
+            }
+          ],
+          "statistics": {
+            "min_time": 0.0137015780055663,
+            "max_time": 0.0337736939982278,
+            "avg_time": 0.021505726934507658,
+            "std_time": 0.0057892164994550995,
+            "median_time": 0.0200113730024896,
+            "successful_runs": 15
+          }
+        }
+      }
+    },
+    "size_1024": {
+      "matrix_size": 1024,
+      "algorithms": {
+        "ParLayBBTS": {
+          "algorithm": "ParLayBBTS",
+          "runs": [
+            {
+              "run": 1,
+              "solver": {
+                "run": 1,
+                "time_seconds": 0.1432227120021707,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.1432227120021707 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            },
+            {
+              "run": 2,
+              "solver": {
+                "run": 2,
+                "time_seconds": 0.0939036660056445,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0939036660056445 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            },
+            {
+              "run": 3,
+              "solver": {
+                "run": 3,
+                "time_seconds": 0.0889564929966582,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0889564929966582 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            },
+            {
+              "run": 4,
+              "solver": {
+                "run": 4,
+                "time_seconds": 0.1027942610016908,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.1027942610016908 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            },
+            {
+              "run": 5,
+              "solver": {
+                "run": 5,
+                "time_seconds": 0.0975247059977846,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0975247059977846 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            },
+            {
+              "run": 6,
+              "solver": {
+                "run": 6,
+                "time_seconds": 0.0944204229963361,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0944204229963361 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            },
+            {
+              "run": 7,
+              "solver": {
+                "run": 7,
+                "time_seconds": 0.091644242995244,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0916442429952440 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            },
+            {
+              "run": 8,
+              "solver": {
+                "run": 8,
+                "time_seconds": 0.1102207750009256,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.1102207750009256 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            },
+            {
+              "run": 9,
+              "solver": {
+                "run": 9,
+                "time_seconds": 0.1210181400019792,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.1210181400019792 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            },
+            {
+              "run": 10,
+              "solver": {
+                "run": 10,
+                "time_seconds": 0.0914020659984089,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0914020659984089 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            },
+            {
+              "run": 11,
+              "solver": {
+                "run": 11,
+                "time_seconds": 0.1180458090020693,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.1180458090020693 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            },
+            {
+              "run": 12,
+              "solver": {
+                "run": 12,
+                "time_seconds": 0.1246143770040362,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.1246143770040362 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            },
+            {
+              "run": 13,
+              "solver": {
+                "run": 13,
+                "time_seconds": 0.0989485430036439,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0989485430036439 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            },
+            {
+              "run": 14,
+              "solver": {
+                "run": 14,
+                "time_seconds": 0.0962671149973175,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0962671149973175 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            },
+            {
+              "run": 15,
+              "solver": {
+                "run": 15,
+                "time_seconds": 0.0944775070020114,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.0944775070020114 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.3787289599216334,
+                "error": null,
+                "solution_norm": 206.59605932156936,
+                "solution_error": 88.33874715780138
+              }
+            }
+          ],
+          "statistics": {
+            "min_time": 0.0889564929966582,
+            "max_time": 0.1432227120021707,
+            "avg_time": 0.1044973890670614,
+            "std_time": 0.015134998051071291,
+            "median_time": 0.0975247059977846,
+            "successful_runs": 15
+          }
+        }
+      }
+    },
+    "size_4096": {
+      "matrix_size": 4096,
+      "algorithms": {
+        "ParLayBBTS": {
+          "algorithm": "ParLayBBTS",
+          "runs": [
+            {
+              "run": 1,
+              "solver": {
+                "run": 1,
+                "time_seconds": 0.3533571660009329,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.3533571660009329 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            },
+            {
+              "run": 2,
+              "solver": {
+                "run": 2,
+                "time_seconds": 0.3294010190002155,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.3294010190002155 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            },
+            {
+              "run": 3,
+              "solver": {
+                "run": 3,
+                "time_seconds": 0.3184567889984464,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.3184567889984464 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            },
+            {
+              "run": 4,
+              "solver": {
+                "run": 4,
+                "time_seconds": 0.3379152380002779,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.3379152380002779 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            },
+            {
+              "run": 5,
+              "solver": {
+                "run": 5,
+                "time_seconds": 0.337987292004982,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.3379872920049820 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            },
+            {
+              "run": 6,
+              "solver": {
+                "run": 6,
+                "time_seconds": 0.3218502949966933,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.3218502949966933 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            },
+            {
+              "run": 7,
+              "solver": {
+                "run": 7,
+                "time_seconds": 0.2928981510049198,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.2928981510049198 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            },
+            {
+              "run": 8,
+              "solver": {
+                "run": 8,
+                "time_seconds": 0.3125414629976149,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.3125414629976149 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            },
+            {
+              "run": 9,
+              "solver": {
+                "run": 9,
+                "time_seconds": 0.3238869470005739,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.3238869470005739 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            },
+            {
+              "run": 10,
+              "solver": {
+                "run": 10,
+                "time_seconds": 0.3175829329993576,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.3175829329993576 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            },
+            {
+              "run": 11,
+              "solver": {
+                "run": 11,
+                "time_seconds": 0.3315848490019562,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.3315848490019562 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            },
+            {
+              "run": 12,
+              "solver": {
+                "run": 12,
+                "time_seconds": 0.3056801690036082,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.3056801690036082 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            },
+            {
+              "run": 13,
+              "solver": {
+                "run": 13,
+                "time_seconds": 0.2520416219995241,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.2520416219995241 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            },
+            {
+              "run": 14,
+              "solver": {
+                "run": 14,
+                "time_seconds": 0.3138494349987013,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.3138494349987013 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            },
+            {
+              "run": 15,
+              "solver": {
+                "run": 15,
+                "time_seconds": 0.2946928609962924,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.2946928609962924 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.5504016061227596,
+                "error": null,
+                "solution_norm": 439.58690816287896,
+                "solution_error": 235.75780389913334
+              }
+            }
+          ],
+          "statistics": {
+            "min_time": 0.2520416219995241,
+            "max_time": 0.3533571660009329,
+            "avg_time": 0.31624841526693975,
+            "std_time": 0.023219598193209515,
+            "median_time": 0.3184567889984464,
+            "successful_runs": 15
+          }
+        }
+      }
+    },
+    "size_8192": {
+      "matrix_size": 8192,
+      "algorithms": {
+        "ParLayBBTS": {
+          "algorithm": "ParLayBBTS",
+          "runs": [
+            {
+              "run": 1,
+              "solver": {
+                "run": 1,
+                "time_seconds": 0.6921519299939973,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.6921519299939973 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            },
+            {
+              "run": 2,
+              "solver": {
+                "run": 2,
+                "time_seconds": 0.6088525240047602,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.6088525240047602 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            },
+            {
+              "run": 3,
+              "solver": {
+                "run": 3,
+                "time_seconds": 0.5891189399990253,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.5891189399990253 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            },
+            {
+              "run": 4,
+              "solver": {
+                "run": 4,
+                "time_seconds": 0.5921848959987983,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.5921848959987983 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            },
+            {
+              "run": 5,
+              "solver": {
+                "run": 5,
+                "time_seconds": 0.6087985319973086,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.6087985319973086 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            },
+            {
+              "run": 6,
+              "solver": {
+                "run": 6,
+                "time_seconds": 0.600140531998477,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.6001405319984769 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            },
+            {
+              "run": 7,
+              "solver": {
+                "run": 7,
+                "time_seconds": 0.6264573670050595,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.6264573670050595 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            },
+            {
+              "run": 8,
+              "solver": {
+                "run": 8,
+                "time_seconds": 0.6018966150004417,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.6018966150004417 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            },
+            {
+              "run": 9,
+              "solver": {
+                "run": 9,
+                "time_seconds": 0.6122229780012276,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.6122229780012276 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            },
+            {
+              "run": 10,
+              "solver": {
+                "run": 10,
+                "time_seconds": 0.616335982005694,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.6163359820056939 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            },
+            {
+              "run": 11,
+              "solver": {
+                "run": 11,
+                "time_seconds": 0.6230974980062456,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.6230974980062456 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            },
+            {
+              "run": 12,
+              "solver": {
+                "run": 12,
+                "time_seconds": 0.6178338089957833,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.6178338089957833 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            },
+            {
+              "run": 13,
+              "solver": {
+                "run": 13,
+                "time_seconds": 0.5842645259981509,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.5842645259981509 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            },
+            {
+              "run": 14,
+              "solver": {
+                "run": 14,
+                "time_seconds": 0.6372525949991541,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.6372525949991541 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            },
+            {
+              "run": 15,
+              "solver": {
+                "run": 15,
+                "time_seconds": 0.6233502579998458,
+                "success": true,
+                "error": null,
+                "time_source": "program_output",
+                "stdout": "Time = 0.6233502579998458 seconds\n"
+              },
+              "verification": {
+                "success": true,
+                "relative_residual": 0.6158407614621676,
+                "error": null,
+                "solution_norm": 642.696189702523,
+                "solution_error": 371.22186540138955
+              }
+            }
+          ],
+          "statistics": {
+            "min_time": 0.5842645259981509,
+            "max_time": 0.6921519299939973,
+            "avg_time": 0.6155972654669313,
+            "std_time": 0.024940090701489972,
+            "median_time": 0.6122229780012276,
+            "successful_runs": 15
+          }
+        }
+      }
+    }
+  }
+}
